@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المدقق الذكي | منصة بلدي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --balady-blue: #1b3e5f;
+      --balady-green: #1e944d;
+      --balady-gold: #c5a059;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --ok-bg: #f0fdf4;
+      --ok: #166534;
+      --info-bg: #eff6ff;
+      --info: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #f8fafc, #f8fafc, #eef3f8);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 4px solid var(--balady-gold);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-placeholder {
+      width: 128px;
+      height: 56px;
+      border-radius: 10px;
+      background: var(--balady-blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--balady-blue);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .header-side {
+      color: var(--balady-blue);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .app {
+      max-width: 1150px;
+      margin: 22px auto 36px;
+      padding: 0 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 2px 8px rgba(27, 62, 95, 0.05);
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--balady-blue);
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--balady-blue);
+      color: #fff;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 22px rgba(27, 62, 95, 0.05);
+    }
+
+    .hidden { display: none !important; }
+
+    .toolbar {
+      display: flex;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0,1fr));
+      gap: 8px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: #fff;
+      color: #64748b;
+      font-weight: 800;
+      padding: 10px 8px;
+      cursor: pointer;
+    }
+
+    .step-btn.active {
+      background: var(--balady-blue);
+      color: #fff;
+    }
+
+    .step-btn.completed {
+      background: var(--balady-green);
+      color: #fff;
+    }
+
+    .step-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--balady-blue);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-weight: 700;
+      color: var(--balady-blue);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.96rem;
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--balady-blue);
+      box-shadow: 0 0 0 3px rgba(27, 62, 95, 0.13);
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .row {
+      display: grid;
+      gap: 10px;
+    }
+
+    .row-2 { grid-template-columns: 1fr auto; }
+    .row-3 { grid-template-columns: 1fr 1fr auto; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--balady-blue); color: #fff; }
+    .btn-primary:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+    .btn-success { background: var(--balady-green); color: #fff; }
+    .btn-success:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--balady-blue);
+      color: var(--balady-blue);
+    }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .status {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    .status.ok { background: var(--ok-bg); color: var(--ok); border-color: #bbf7d0; }
+    .status.err { background: var(--danger-bg); color: #991b1b; border-color: #fecaca; }
+    .status.info { background: var(--info-bg); color: var(--info); border-color: #bfdbfe; }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+
+    .footer-nav {
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .employee-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 800;
+      color: var(--balady-blue);
+      font-size: 0.9rem;
+    }
+
+    .request {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      background: #fff;
+    }
+
+    .request h4 {
+      margin: 0 0 6px;
+      color: var(--balady-blue);
+      font-size: 1rem;
+    }
+
+    .request p {
+      margin: 4px 0;
+      font-size: 0.93rem;
+    }
+
+    .list {
+      margin: 8px 0 0;
+      padding: 0 18px 0 0;
+    }
+
+    .list li { margin: 4px 0; }
+
+    .muted { color: var(--muted); }
+
+    .page-footer {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 16px 20px 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .stepper { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+  
+    .sup-heading {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .sup-eyebrow {color:var(--balady-green);font-weight:800;font-size:13px}.sup-muted {color:var(--muted);font-size:13px}.sup-heading h2 {margin:4px 0}.sup-heading p {margin:0 0 12px}
+    .sup-filters {display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:10px;align-items:end;margin:22px 0}.sup-filters label {font-size:12px}.sup-filters input,.sup-filters select {font-size:13px;padding:10px}
+    .sup-kpis {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.sup-kpi,.sup-card {border:1px solid var(--line);border-radius:14px;padding:18px;background:white}.sup-kpi {border-top:3px solid var(--accent,var(--balady-blue))}.sup-kpi strong {display:block;font-size:30px;color:var(--accent,var(--balady-blue))}.sup-kpi small {color:var(--muted)}
+    .sup-charts {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.sup-card h3 {margin:0 0 12px;color:var(--balady-blue);font-size:16px}.sup-bar-row {display:flex;align-items:center;gap:12px;margin:12px 0;width:100%;background:none;border:0;text-align:right;color:var(--text);padding:0;font-size:13px}.sup-bar-row button {cursor:pointer}.sup-track {background:#f1f5f9;height:12px;border-radius:10px;flex:1;overflow:hidden}.sup-fill {display:block;height:100%;border-radius:10px;background:var(--balady-green)}.sup-label {width:125px}.sup-badge {display:inline-block;border-radius:20px;padding:4px 10px;font-size:12px;white-space:nowrap}.sup-table-wrap {overflow:auto}.sup-table {width:100%;border-collapse:collapse;text-align:right;font-size:13px}.sup-table th {background:#f8fafc;color:var(--muted)}.sup-table td,.sup-table th {padding:14px 10px;border-bottom:1px solid var(--line)}.sup-table small {display:block;color:var(--muted)}.sup-empty {padding:22px;text-align:center;color:var(--muted)}
+    #supDialog {border:1px solid var(--line);border-radius:18px;padding:24px;width:min(700px,94vw);max-height:85vh;overflow:auto;color:var(--text)}#supDialog::backdrop {background:#0f243d88}.sup-detail {border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.sup-detail b {color:var(--balady-blue)}
+    @media(max-width:900px){.sup-filters{grid-template-columns:1fr 1fr}.sup-kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.sup-charts,.sup-filters{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.sup-label{width:105px}}
+    #licenseDialog {width:min(850px,96vw);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--text)}#licenseDialog::backdrop {background:#0f243d88}
+    .license-paper {background:white;border:3px double #1b3e5f;padding:32px;color:#1b3e5f}.license-paper h2{text-align:center;font-size:28px}.license-watermark {border:2px solid #b45309;background:#fffbeb;text-align:center;padding:12px;color:#92400e;font-weight:800}.license-fields {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.license-fields div{padding:12px;border-bottom:1px solid #e2e8f0}.license-fields b{display:block;font-size:12px;color:#64748b}
+    @media(max-width:600px){.license-paper{padding:14px}.license-fields{grid-template-columns:1fr}}
+    .safety-deferred label,.safety-deferred select {opacity:.45}.safety-deferred select {background:#f1f5f9;cursor:not-allowed}
+    @media print {body.printing-license > * {display:none!important}body.printing-license > #licensePrintArea{display:block!important}body.printing-license .license-paper {border:3px double #1b3e5f;box-shadow:none}body.printing-license{background:white}.license-paper{break-inside:avoid}.license-fields{grid-template-columns:1fr 1fr}}
+    @media print {header,.tabs,.page-footer,.sup-filters,.toolbar,#supDialog,.sup-table button{display:none!important}body{background:white}.app{max-width:none;padding:0}.panel{box-shadow:none;border:0}.sup-card,.sup-kpi{break-inside:avoid}.sup-table-wrap{overflow:visible}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-placeholder">وزارة الشؤون<br />القروية والاسكان</div>
+        <div class="brand">
+          <h1>منصة بلدي - Balady</h1>
+          <p>منظومة التدقيق الاستباقي للرخص التجارية</p>
+        </div>
+      </div>
+      <div class="header-side">امانة منطقة الرياض | 2026</div>
+    </div>
+  </header>
+
+  <main class="app">
+    <p><a href="all-pages.html">فهرس صفحات المشروع</a> · <a href="index.html">الصفحة الرئيسية</a></p>
+    <div class="status info"><strong>عرض تجريبي مفتوح بقاعدة بيانات مشتركة:</strong> جميع زوار الرابط يمكنهم مشاهدة الطلبات وملاحظاتها وتعديل حالاتها. لا تستخدم بيانات حقيقية أو حساسة. لا توجد حسابات أو صلاحيات شخصية في هذه النسخة.</div>
+    <div class="toolbar"><button id="cloudRefresh" class="btn btn-outline">تحديث الطلبات</button><button id="cloudImport" class="btn btn-outline" disabled>نقل طلبات هذا المتصفح القديمة</button></div>
+    <div id="cloudStatus" class="status info" role="status" aria-live="polite">جاري الاتصال بقاعدة البيانات المشتركة...</div>
+    <div class="tabs">
+      <button id="tabBeneficiary" class="tab-btn active">بوابة المستفيد</button>
+      <button id="tabEmployee" class="tab-btn">بوابة الموظف</button>
+      <button id="tabInspector" class="tab-btn">بوابة المراقب</button>
+      <button id="tabSupervisor" class="tab-btn">بوابة المشرف</button>
+    </div>
+
+    <section id="beneficiaryPanel" class="panel">
+      <div class="toolbar">
+        <button id="btnFillDemo" class="btn btn-outline">تعبئة بيانات تجريبية</button>
+      </div>
+
+      <div class="status info">وضع العرض التجريبي: اختر البيانات والمستندات من القوائم، ثم اضغط أزرار التحقق. المستندات خيارات محاكاة وليست ملفات فعلية أو تحققًا من جهة خارجية.</div>
+      <div id="beneficiaryLicenses" class="box hidden" style="margin-bottom:14px"></div>
+      <div id="beneficiaryNotice" class="status ok hidden"></div>
+
+      <div class="stepper" id="stepper"></div>
+
+      <div id="step1" class="step-view">
+        <h2>التحقق من السجل التجاري</h2>
+        <div class="row row-2">
+          <select id="crNumber" aria-label="اختر السجل التجاري التجريبي"><option value="">اختر السجل التجاري التجريبي</option><option value="1010000001">1010000001 — مؤسسة الرياض للتجزئة (تجزئة، مستودع، مكتب)</option><option value="1010000002">1010000002 — نجد للخدمات اللوجستية (مستودع، ورشة)</option></select>
+          <button class="btn btn-success" id="btnVerifyCR">التحقق الرقمي</button>
+        </div>
+        <div id="crStatus" class="status hidden"></div>
+        <div class="footer-nav">
+          <span></span>
+          <button id="next1" class="btn btn-primary" disabled>المتابعة لبيانات العقار</button>
+        </div>
+      </div>
+
+      <div id="step2" class="step-view hidden">
+        <h2>الموقع وعقد الايجار</h2>
+
+        <div class="box">
+          <label>البوابة المكانية</label>
+          <div class="row row-3">
+            <select id="planNumber" aria-label="اختر رقم المخطط"><option value="">اختر رقم المخطط</option><option value="2500">2500 — مخطط العقارات التجريبية</option></select>
+            <select id="parcelNumber" aria-label="اختر قطعة العقار"><option value="">اختر قطعة العقار</option><option value="101">101 — حي الملقا | تجاري | 450 م²</option><option value="102">102 — حي الملقا | تجاري | 150 م²</option><option value="103">103 — المنطقة الصناعية | صناعي | 600 م²</option><option value="104">104 — حي سكني | سكني | 150 م²</option></select>
+            <button id="btnVerifyLocation" class="btn btn-success">استعلام</button>
+          </div>
+          <div id="locStatus" class="status hidden"></div>
+        </div>
+
+        <div class="box" style="margin-top:10px;">
+          <label>منصة ايجار</label>
+          <div class="row row-2">
+            <select id="ejarNumber" aria-label="اختر عقد الإيجار التجريبي"><option value="">اختر عقد الإيجار التجريبي</option><option value="EJR-112233">EJR-112233 — مؤسسة الرياض للتجزئة — محمد سالم</option><option value="EJR-112234">EJR-112234 — نجد للخدمات اللوجستية — محمد احمد</option></select>
+            <button id="btnVerifyEjar" class="btn btn-success">التحقق</button>
+          </div>
+          <div id="ejarStatus" class="status hidden"></div>
+        </div>
+
+        <div class="footer-nav">
+          <button id="prev2" class="btn btn-outline">السابق</button>
+          <button id="next2" class="btn btn-primary" disabled>المتابعة لاختيار النشاط</button>
+        </div>
+      </div>
+
+      <div id="step3" class="step-view hidden">
+        <h2>اختيار النشاط المتوافق مع العقار</h2>
+        <div id="registeredActivities" class="status info">يتم عرض أنشطة السجل التجاري المتوافقة مع موقع العقار فقط.</div>
+        <div class="group">
+          <select id="establishmentType" disabled><option value="">حدد العقار أولًا</option></select>
+          <div id="activityStatus" class="status hidden"></div>
+        </div>
+        <div class="footer-nav">
+          <button id="prev3" class="btn btn-outline">السابق</button>
+          <button id="next3" class="btn btn-primary" disabled>المتابعة لبيانات الموقع</button>
+        </div>
+      </div>
+
+      <div id="step4" class="step-view hidden">
+        <h2>المرفقات الرقمية</h2>
+        <div class="group" id="safetyCertificateGroup">
+          <label for="certSalamah">شهادة سلامة</label>
+          <select id="certSalamah" aria-label="اختر شهادة سلامة"><option value="">اختر شهادة سلامة</option><option value="SR-123">SR-123 — شهادة سلامة تجريبية</option></select>
+          <p id="safetyDeferredNote" class="status info hidden">للورشة والمستودع: شهادة سلامة مؤجلة وغير مطلوبة الآن. الإحالة للمطابقة تأتي بعد قبول المشرف. لا يتم إرسال أو تحقق فعلي من منصة سلامة في هذا العرض.</p>
+        </div>
+        <div class="group">
+          <label>شهادة لوحتي</label>
+          <select id="certLawhati" aria-label="اختر شهادة لوحتي"><option value="">اختر شهادة لوحتي</option><option value="lawhati-demo">شهادة لوحتي — مستند تجريبي جاهز</option></select>
+        </div>
+        <div class="group">
+          <label>عقد الحاوية</label>
+          <select id="certContainer" aria-label="اختر عقد الحاوية"><option value="">اختر عقد الحاوية</option><option value="container-demo">عقد الحاوية — مستند تجريبي جاهز</option></select>
+        </div>
+        <div class="group">
+          <label>رخصة البناء (PDF)</label>
+          <select id="fileBuilding" aria-label="اختر رخصة البناء"><option value="">اختر رخصة البناء</option><option value="building-demo">رخصة البناء — مستند تجريبي جاهز</option></select>
+        </div>
+        <div class="footer-nav">
+          <button id="prev4" class="btn btn-outline">السابق</button>
+          <button id="next4" class="btn btn-primary" disabled>المتابعة للتدقيق</button>
+        </div>
+      </div>
+
+      <div id="step5" class="step-view hidden">
+        <h2>التدقيق والاعتماد الفوري</h2>
+        <div class="box">
+          <p><strong>الاحداثيات:</strong> <span id="coordsText">24.7136, 46.6753</span></p>
+          <p><strong>الحي:</strong> <span id="districtText">غير محدد</span></p>
+          <p><strong>تصنيف المنطقة:</strong> <span id="zoneText">غير محدد</span></p>
+        </div>
+        <div id="finalStatus" class="status info">جاهز للتدقيق...</div>
+        <div class="footer-nav">
+          <button id="prev5" class="btn btn-outline">السابق</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnAudit" class="btn btn-success">بدء التدقيق الذكي</button>
+            <button id="btnSubmit" class="btn btn-primary" disabled>ارسال الطلب</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="employeePanel" class="panel hidden">
+      <h2>صفحة الموظف</h2>
+
+      <div class="employee-stats">
+        <div class="chip">طلبات جديدة: <span id="countSubmitted">0</span></div>
+        <div class="chip">الطلبات المحالة للمراقب: <span id="countTransferred">0</span></div>
+        <div class="chip">الطلبات المرفوضة: <span id="countRejected">0</span></div>
+      </div>
+
+      <div id="employeeMsg" class="status info hidden"></div>
+
+      <div id="employeePendingWrap"></div>
+
+      <div id="transferredWrap" class="status ok hidden" style="margin-top:14px;"></div>
+      <div id="rejectedWrap" class="status err hidden" style="margin-top:14px;"></div>
+    </section>
+    <section id="inspectorPanel" class="panel hidden">
+      <div class="sup-heading"><div><span class="sup-eyebrow">المراجعة الرقابية</span><h2>بوابة المراقب</h2><p class="sup-muted">الطلبات التي قبلها الموظف وأحالها للمراقب</p></div><button id="insRefresh" class="btn btn-outline">تحديث المؤشرات</button></div>
+      <p class="status info">التأخير محسوب بأيام تقويمية من وقت الإحالة للمراقب، للطلبات التي ما زالت لديه فقط. أكثر من ٣ أيام تشمل أيضًا ما تجاوز ٨ أيام. هذه بوابة تجريبية مشتركة بين الأجهزة وليست إسنادًا لحسابات أشخاص منفصلة.</p>
+      <div id="insKpis" class="sup-kpis"></div><div id="insMsg" role="status" class="status info hidden"></div>
+      <label for="insFilter">عرض الطلبات</label><select id="insFilter"><option value="pending">الطلبات المسندة حاليًا</option><option value="late3">متأخرة أكثر من ٣ أيام</option><option value="late8">متأخرة أكثر من ٨ أيام</option><option value="done">قرارات المراقب السابقة</option></select>
+      <div id="insRequests" style="margin-top:18px"></div>
+    </section>
+    <section id="supervisorPanel" class="panel hidden">
+      <div class="sup-heading"><div><span class="sup-eyebrow">الإشراف والمتابعة التشغيلية</span><h2>لوحة مؤشرات الأداء</h2><p class="sup-muted">نظرة شاملة على الطلبات وقرارات المعالجة</p></div><div class="toolbar"><button id="supExport" class="btn btn-success">تصدير CSV</button><button id="supPrint" class="btn btn-outline">طباعة التقرير</button></div></div>
+      <div class="status info">نسخة تجريبية مفتوحة: الطلبات محفوظة في قاعدة بيانات مشتركة وتظهر من أي جهاز. جميع الزوار يمكنهم الاطلاع عليها وتغيير حالاتها، دون تسجيل دخول. مسار الطلب: الموظف ← المراقب ← المشرف. الاعتماد النهائي يتم من المشرف، ولا يعني إصدار رخصة فعلية من جهة خارجية.</div>
+      <div class="sup-filters">
+        <div><label for="supSearch">البحث في الطلبات</label><input id="supSearch" placeholder="رقم الطلب، السجل، المنشأة أو الحي" type="search"></div>
+        <div><label for="supStatus">الحالة</label><select id="supStatus"><option value="">جميع الحالات</option><option value="submitted">جديد لدى الموظف</option><option value="returned_to_employee">معاد من المراقب إلى الموظف</option><option value="supervisor_returned_to_employee">معاد من المشرف إلى الموظف</option><option value="transferred">لدى المراقب</option><option value="supervisor_pending">لدى المشرف</option><option value="safety_pending">بانتظار مطابقة سلامة</option><option value="approved">معتمدة نهائيًا</option><option value="returned_to_beneficiary">مرفوضة من الموظف</option><option value="inspector_rejected">مرفوضة من المراقب</option><option value="supervisor_rejected">مرفوضة من المشرف</option></select></div>
+        <div><label for="supActivity">النشاط</label><select id="supActivity"><option value="">جميع الأنشطة</option></select></div>
+        <div><label for="supFrom">من تاريخ التقديم</label><input id="supFrom" type="date"></div>
+        <div><label for="supTo">إلى تاريخ التقديم</label><input id="supTo" type="date"></div>
+        <button id="supReset" class="btn btn-outline">مسح الفلاتر</button>
+      </div>
+      <div id="supKpis" class="sup-kpis"></div>
+      <div class="sup-charts"><article class="sup-card"><h3>توزيع حالات الطلبات</h3><p class="sup-muted">اضغط على الحالة لتصفية التقرير</p><div id="supDistribution"></div></article><article class="sup-card"><h3>حجم الطلبات حسب النشاط</h3><div id="supActivities"></div></article><article class="sup-card"><h3>الطلبات خلال آخر ٧ أيام</h3><p class="sup-muted">بحسب تاريخ التقديم، ضمن الفلاتر المحددة</p><div id="supTrend"></div></article><article class="sup-card"><h3>أسباب الرفض والإرجاع</h3><div id="supReasons"></div></article></div>
+      <article class="sup-card"><div class="sup-heading"><h3>سجل العمليات والطلبات</h3><span id="supCount" class="sup-muted"></span></div><div class="sup-table-wrap"><table class="sup-table"><thead><tr><th>رقم الطلب / تاريخ التقديم</th><th>المنشأة / السجل</th><th>النشاط / الحي</th><th>الحالة</th><th>مدة المعالجة</th><th>التفاصيل</th></tr></thead><tbody id="supRows"></tbody></table></div></article>
+      <p id="supUpdated" class="sup-muted"></p><p id="supStorage" role="status" class="sup-muted"></p>
+    </section>
+    <dialog id="supDialog"><div class="sup-heading"><h2>تفاصيل العملية</h2><button id="supClose" class="btn btn-outline">إغلاق</button></div><div id="supDetails"></div></dialog>
+    <dialog id="licenseDialog"><div class="toolbar"><button id="licensePrintBtn" class="btn btn-success">طباعة الرخصة / حفظ PDF</button><button id="licenseConfirmBtn" class="btn btn-outline">أؤكد أنني طبعت الرخصة</button><button id="licenseCloseBtn" class="btn btn-outline">إغلاق</button></div><p class="sup-muted">فتح الطباعة لا يؤكد اكتمالها. بعد الطباعة يمكنك تأكيدها لتظهر للموظف.</p><div id="licensePreview"></div></dialog>
+  </main>
+  <section id="licensePrintArea" style="display:none"></section>
+
+  <footer class="page-footer">
+    برمجة وتصميم تركي الصقر - قطاع الجنوب
+  </footer>
+
+  <script>
+    const crDatabase = {
+      "1010000001": { name: "مؤسسة الرياض للتجزئة", activitiesInCR: ["shop", "warehouse", "office"], status: "ساري" },
+      "1010000002": { name: "نجد للخدمات اللوجستية", activitiesInCR: ["warehouse", "workshop"], status: "ساري" }
+    };
+
+    const landDatabase = {
+      "2500-101": { lat: 24.812, lng: 46.634, zone: "commercial", district: "حي الملقا", area: 450 },
+      "2500-103": { lat: 24.82, lng: 46.64, zone: "industrial", district: "المنطقة الصناعية", area: 600 },
+      "2500-104": { lat: 24.83, lng: 46.65, zone: "residential", district: "حي سكني", area: 150 },
+      "2500-102": { lat: 24.813, lng: 46.635, zone: "commercial", district: "حي الملقا", area: 150 }
+    };
+
+    const ejarDatabase = {
+      "EJR-112233": { tenantName: "محمد سالم", commercialName: "مؤسسة الرياض للتجزئة", expiry: "2027-01-01" },
+      "EJR-112234": { tenantName: "محمد احمد", commercialName: "نجد للخدمات اللوجستية", expiry: "2027-06-01" }
+    };
+
+    const activityLabels = {
+      shop: "محل تجاري / تجزئة",
+      warehouse: "مستودع",
+      workshop: "ورشة صيانة",
+      factory: "مصنع",
+      office: "مكاتب / نشاط إداري"
+    };
+
+    const zoneLabels = {
+      commercial: "تجارية",
+      industrial: "صناعية",
+      residential: "سكنية"
+    };
+
+    const state = {
+      activeTab: "beneficiary",
+      activeStep: 1,
+      currentCRData: null,
+      selectedActivity: "",
+      locationData: null,
+      ejarData: null,
+      auditPassed: false,
+      submittedRequests: [],
+      employeeRejectionDraft: {}
+    };
+
+    const els = {
+      tabBeneficiary: document.getElementById("tabBeneficiary"),
+      tabEmployee: document.getElementById("tabEmployee"),
+      beneficiaryPanel: document.getElementById("beneficiaryPanel"),
+      employeePanel: document.getElementById("employeePanel"),
+
+      stepper: document.getElementById("stepper"),
+      stepViews: [...document.querySelectorAll(".step-view")],
+      beneficiaryNotice: document.getElementById("beneficiaryNotice"),
+
+      crNumber: document.getElementById("crNumber"),
+      btnVerifyCR: document.getElementById("btnVerifyCR"),
+      crStatus: document.getElementById("crStatus"),
+      next1: document.getElementById("next1"),
+
+      establishmentType: document.getElementById("establishmentType"),
+      activityStatus: document.getElementById("activityStatus"),
+      prev2: document.getElementById("prev2"),
+      next2: document.getElementById("next2"),
+
+      planNumber: document.getElementById("planNumber"),
+      parcelNumber: document.getElementById("parcelNumber"),
+      btnVerifyLocation: document.getElementById("btnVerifyLocation"),
+      locStatus: document.getElementById("locStatus"),
+
+      ejarNumber: document.getElementById("ejarNumber"),
+      btnVerifyEjar: document.getElementById("btnVerifyEjar"),
+      ejarStatus: document.getElementById("ejarStatus"),
+      prev3: document.getElementById("prev3"),
+      next3: document.getElementById("next3"),
+
+      certSalamah: document.getElementById("certSalamah"),
+      certLawhati: document.getElementById("certLawhati"),
+      certContainer: document.getElementById("certContainer"),
+      fileBuilding: document.getElementById("fileBuilding"),
+      prev4: document.getElementById("prev4"),
+      next4: document.getElementById("next4"),
+
+      coordsText: document.getElementById("coordsText"),
+      districtText: document.getElementById("districtText"),
+      zoneText: document.getElementById("zoneText"),
+      finalStatus: document.getElementById("finalStatus"),
+      prev5: document.getElementById("prev5"),
+      btnAudit: document.getElementById("btnAudit"),
+      btnSubmit: document.getElementById("btnSubmit"),
+
+      btnFillDemo: document.getElementById("btnFillDemo"),
+
+      countSubmitted: document.getElementById("countSubmitted"),
+      countTransferred: document.getElementById("countTransferred"),
+      countRejected: document.getElementById("countRejected"),
+      employeeMsg: document.getElementById("employeeMsg"),
+      employeePendingWrap: document.getElementById("employeePendingWrap"),
+      transferredWrap: document.getElementById("transferredWrap"),
+      rejectedWrap: document.getElementById("rejectedWrap")
+    };
+
+    function showStatus(el, type, text) {
+      el.className = "status " + type;
+      el.textContent = text;
+      el.classList.remove("hidden");
+    }
+
+    function hideStatus(el) {
+      el.classList.add("hidden");
+      el.textContent = "";
+      el.className = "status hidden";
+    }
+
+    function stepCompletion() {
+      return {
+        step1: !!state.currentCRData,
+        step2: !!(state.locationData && state.ejarData),
+        step3: !!(state.currentCRData && state.locationData && compatibleActivities().includes(state.selectedActivity)),
+        step4: (requiresDeferredSafety() || els.certSalamah.value.trim().startsWith("SR-"))
+          && els.certLawhati.value === "lawhati-demo"
+          && els.certContainer.value === "container-demo"
+          && els.fileBuilding.value === "building-demo",
+        step5: state.auditPassed
+      };
+    }
+
+    function canGoToStep(step) {
+      const c = stepCompletion();
+      if (step === 1) return true;
+      if (step === 2) return c.step1;
+      if (step === 3) return c.step2;
+      if (step === 4) return c.step3;
+      if (step === 5) return c.step4;
+      return false;
+    }
+
+    function renderStepper() {
+      const labels = ["السجل", "العقار", "النشاط", "المتطلبات", "الاعتماد"];
+      els.stepper.innerHTML = "";
+      labels.forEach((label, i) => {
+        const idx = i + 1;
+        const btn = document.createElement("button");
+        btn.className = "step-btn";
+        if (idx === state.activeStep) btn.classList.add("active");
+        if (idx < state.activeStep) btn.classList.add("completed");
+        btn.disabled = !canGoToStep(idx);
+        btn.textContent = `${idx}. ${label}`;
+        btn.onclick = () => {
+          if (!btn.disabled) goToStep(idx);
+        };
+        els.stepper.appendChild(btn);
+      });
+    }
+
+    function goToStep(step) {
+      state.activeStep = step;
+      els.stepViews.forEach((s, i) => s.classList.toggle("hidden", i + 1 !== step));
+      renderStepper();
+      refreshButtons();
+      refreshStep5Info();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function refreshButtons() {
+      refreshSafetyCertificate();
+      const c = stepCompletion();
+      els.next1.disabled = !c.step1;
+      els.next2.disabled = !c.step2;
+      els.next3.disabled = !c.step3;
+      els.next4.disabled = !c.step4;
+      els.btnSubmit.disabled = !state.auditPassed || !cloudReady || cloudBusy || cloudLoading;
+      els.btnSubmit.textContent = state.auditPassed && instantLicenseEligible() ? "إرسال وطباعة الرخصة" : "إرسال الطلب";
+    }
+
+    function refreshStep5Info() {
+      if (state.locationData) {
+        els.coordsText.textContent = `${state.locationData.lat}, ${state.locationData.lng}`;
+        els.districtText.textContent = state.locationData.district;
+        els.zoneText.textContent = zoneLabels[state.locationData.zone];
+      } else {
+        els.coordsText.textContent = "24.7136, 46.6753";
+        els.districtText.textContent = "غير محدد";
+        els.zoneText.textContent = "غير محدد";
+      }
+    }
+
+    function switchTab(tab) {
+      if(!['beneficiary','employee','inspector','supervisor'].includes(tab))return;
+      history.replaceState(null,'','#'+tab);
+      state.activeTab = tab;
+      els.tabBeneficiary.classList.toggle("active", tab === "beneficiary");
+      els.tabEmployee.classList.toggle("active", tab === "employee");
+      els.beneficiaryPanel.classList.toggle("hidden", tab !== "beneficiary");
+      els.employeePanel.classList.toggle("hidden", tab !== "employee");
+      document.getElementById("tabSupervisor").classList.toggle("active", tab === "supervisor");
+      document.getElementById("supervisorPanel").classList.toggle("hidden", tab !== "supervisor");
+      document.getElementById("tabInspector").classList.toggle("active", tab === "inspector");
+      document.getElementById("inspectorPanel").classList.toggle("hidden", tab !== "inspector");
+      if (tab === "inspector") renderInspector();
+      if (tab === "supervisor") renderSupervisor();
+      if (tab === "employee") renderEmployee();
+    }
+
+    function verifyCR() {
+      const cr = els.crNumber.value.trim();
+      showStatus(els.crStatus, "info", "جاري جلب بيانات المنشاة من وزارة التجارة...");
+      setTimeout(() => {
+        const data = crDatabase[cr];
+        if (data && data.status === "ساري") {
+          state.currentCRData = data;
+          showStatus(els.crStatus, "ok", `تم العثور على السجل: ${data.name} - الحالة: ${data.status}`);
+        } else {
+          state.currentCRData = null;
+          showStatus(els.crStatus, "err", "رقم السجل غير موجود او منتهي الصلاحية.");
+        }
+        state.selectedActivity = "";
+        state.locationData = null;
+        state.ejarData = null;
+        state.auditPassed = false;
+        hideStatus(els.locStatus);
+        hideStatus(els.ejarStatus);
+        refreshActivityOptions();
+        els.establishmentType.value = "";
+        hideStatus(els.activityStatus);
+        renderStepper();
+        refreshButtons();
+      }, 700);
+    }
+
+    const allowedActivitiesByZone = {
+      commercial: ["shop", "office"],
+      industrial: ["factory", "warehouse", "workshop"],
+      residential: []
+    };
+    function compatibleActivities() {
+      if (!state.currentCRData || !state.locationData) return [];
+      return state.currentCRData.activitiesInCR.filter(a => (allowedActivitiesByZone[state.locationData.zone] || []).includes(a));
+    }
+    function refreshActivityOptions() {
+      const registered = state.currentCRData?.activitiesInCR || [];
+      document.getElementById("registeredActivities").textContent = registered.length
+        ? "الأنشطة المضافة مسبقًا في السجل: " + registered.map(a => activityLabels[a]).join(" - ")
+        : "يرجى التحقق من السجل التجاري أولًا.";
+      const options = compatibleActivities();
+      if (!options.includes(state.selectedActivity)) state.selectedActivity = "";
+      els.establishmentType.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = !state.locationData ? "حدد العقار أولًا" : options.length ? "اختر النشاط المتوافق مع العقار" : "لا توجد أنشطة متوافقة";
+      els.establishmentType.appendChild(placeholder);
+      options.forEach(a => { const option = document.createElement("option"); option.value = a; option.textContent = activityLabels[a]; els.establishmentType.appendChild(option); });
+      els.establishmentType.disabled = !state.locationData || !options.length;
+      els.establishmentType.value = state.selectedActivity;
+      if (state.locationData && !options.length) showStatus(els.activityStatus, "err", "هذا الموقع لا يقبل الأنشطة المضافة في السجل التجاري");
+      else if (state.selectedActivity) showStatus(els.activityStatus, "ok", "النشاط مضاف في السجل التجاري ومتوافق مع موقع العقار.");
+      else hideStatus(els.activityStatus);
+    }
+    function validateActivityMatch() {
+      state.selectedActivity = compatibleActivities().includes(els.establishmentType.value) ? els.establishmentType.value : "";
+      state.auditPassed = false;
+      refreshActivityOptions(); refreshButtons(); renderStepper();
+    }
+
+    function verifyLocation() {
+      showStatus(els.locStatus, "info", "جاري التحقق من بيانات الموقع عبر البوابة المكانية...");
+      setTimeout(() => {
+        const key = `${els.planNumber.value.trim()}-${els.parcelNumber.value.trim()}`;
+        const data = landDatabase[key];
+        state.auditPassed = false;
+        state.selectedActivity = "";
+        if (data) {
+          state.locationData = data;
+          showStatus(els.locStatus, "ok", `تم تحديد العقار في ${data.district} بمساحة ${data.area}م2 وتصنيف ${zoneLabels[data.zone]}.`);
+        } else {
+          state.locationData = null;
+          showStatus(els.locStatus, "err", "بيانات الموقع غير موجودة في السجل المكاني.");
+        }
+        refreshActivityOptions();
+        if (data && compatibleActivities().length === 0) showStatus(els.locStatus, "err", "هذا الموقع لا يقبل الأنشطة المضافة في السجل التجاري");
+        refreshButtons();
+        renderStepper();
+      }, 700);
+    }
+
+    function verifyEjar() {
+      showStatus(els.ejarStatus, "info", "جاري التحقق من عقد الايجار...");
+      setTimeout(() => {
+        const data = ejarDatabase[els.ejarNumber.value.trim()];
+        if (!data) {
+          state.ejarData = null;
+          showStatus(els.ejarStatus, "err", "رقم العقد غير صحيح.");
+          refreshButtons();
+          renderStepper();
+          return;
+        }
+
+        if (!state.currentCRData) {
+          state.ejarData = null;
+          showStatus(els.ejarStatus, "err", "تحقق من السجل التجاري قبل التحقق من عقد الايجار.");
+          refreshButtons();
+          renderStepper();
+          return;
+        }
+
+        if (data.commercialName !== state.currentCRData.name) {
+          state.ejarData = null;
+          showStatus(
+            els.ejarStatus,
+            "err",
+            `رفض عقد الايجار: الاسم التجاري في العقد (${data.commercialName}) لا يطابق الاسم التجاري في السجل (${state.currentCRData.name}).`
+          );
+          refreshButtons();
+          renderStepper();
+          return;
+        }
+
+        state.ejarData = data;
+        showStatus(els.ejarStatus, "ok", `العقد ساري باسم ${data.tenantName} ومطابق للاسم التجاري ${data.commercialName}.`);
+        refreshButtons();
+        renderStepper();
+      }, 650);
+    }
+
+    function checkAttachments() {
+      state.auditPassed = false;
+      refreshButtons();
+      renderStepper();
+    }
+
+    function runFinalAudit() {
+      showStatus(els.finalStatus, "info", "جاري اجراء التدقيق النهائي والمطابقة...");
+      state.auditPassed = false;
+      refreshButtons();
+
+      setTimeout(() => {
+        if (!state.selectedActivity || !state.locationData || !compatibleActivities().includes(state.selectedActivity)) {
+          showStatus(els.finalStatus, "err", "لا يمكن اجراء التدقيق قبل استكمال بيانات النشاط والموقع.");
+          return;
+        }
+
+        const rules = {
+          commercial: ["shop", "office"],
+          industrial: ["factory", "warehouse", "workshop"],
+          residential: []
+        };
+        const allowed = rules[state.locationData.zone] || [];
+
+        if (allowed.includes(state.selectedActivity)) {
+          state.auditPassed = true;
+          showStatus(els.finalStatus, "ok", instantLicenseEligible() ? "تم اجتياز التدقيق بنجاح. يمكنك إرسال الطلب وطباعة رخصة فورية تجريبية، مع استمرار المراجعة لدى الموظف والمراقب والمشرف." : requiresDeferredSafety() ? "تم اجتياز التدقيق بنجاح. شهادة سلامة مؤجلة حتى قبول المشرف وإحالة الطلب للمطابقة؛ الطلب مستمر في مسار المراجعة." : "تم اجتياز التدقيق بنجاح. يُرسل الطلب للمراجعة المعتادة دون إصدار رخصة فورية.");
+          refreshButtons();
+          return;
+        }
+
+        if (state.locationData.zone === "commercial" && ["warehouse", "factory", "workshop"].includes(state.selectedActivity)) {
+          showStatus(els.finalStatus, "err", `سبب الرفض: النشاط ${activityLabels[state.selectedActivity]} غير مسموح داخل منطقة تجارية.`);
+          return;
+        }
+
+        if (state.locationData.zone === "industrial" && ["shop", "office"].includes(state.selectedActivity)) {
+          showStatus(els.finalStatus, "err", `سبب الرفض: النشاط ${activityLabels[state.selectedActivity]} مخصص للمناطق التجارية وليس الصناعية.`);
+          return;
+        }
+
+        showStatus(
+          els.finalStatus,
+          "err",
+          `سبب الرفض: العقار يقع في منطقة ${zoneLabels[state.locationData.zone]} والنشاط المطلوب (${activityLabels[state.selectedActivity]}) غير متوافق مع تصنيف المنطقة.`
+        );
+      }, 1000);
+    }
+
+    function createRequestId() {
+      return 'BAL-' + Date.now().toString() + String(crypto.getRandomValues(new Uint32Array(1))[0]).padStart(10,'0');
+    }
+
+    async function submitApplication() {
+      if(!cloudCanWrite())return;
+      if (!state.currentCRData || !state.selectedActivity || !state.locationData || !state.ejarData || !state.auditPassed || !compatibleActivities().includes(state.selectedActivity)) return;
+
+      if (!stepCompletion().step4) return;
+      const requestId = createRequestId();
+      const request = {
+        id: requestId,
+        crNumber: els.crNumber.value.trim(),
+        crName: state.currentCRData.name,
+        selectedActivity: state.selectedActivity,
+        planNumber: els.planNumber.value.trim(),
+        parcelNumber: els.parcelNumber.value.trim(),
+        zone: state.locationData.zone,
+        area: state.locationData.area,
+        district: state.locationData.district,
+        ejarNumber: els.ejarNumber.value.trim(),
+        ejarTenantName: state.ejarData.tenantName,
+        ejarCommercialName: state.ejarData.commercialName,
+        verificationSummary: [
+          "تم التحقق من السجل التجاري",
+          "تمت مطابقة النشاط مع أنشطة السجل وتصنيف موقع العقار",
+          "تم التحقق من الموقع والتصنيف",
+          "تمت مطابقة عقد الايجار مع الاسم التجاري",
+          requiresDeferredSafety() ? "تمت مراجعة المرفقات الرقمية (شهادة لوحتي - عقد الحاوية - رخصة البناء)" : "تمت مراجعة المرفقات الرقمية (شهادة سلامة - شهادة لوحتي - عقد الحاوية - رخصة البناء)",
+          ...(requiresDeferredSafety() ? ["شهادة سلامة: لم يتم التحقق منها؛ مؤجلة إلى ما بعد قبول المشرف والإحالة للمطابقة (محاكاة دون إرسال فعلي)"] : []),
+          "تم اجتياز التدقيق الذكي النهائي"
+        ],
+        safetyDeferred: requiresDeferredSafety(),
+        safetyStatus: requiresDeferredSafety() ? "deferred_until_supervisor" : "demo_checked",
+        createdAt: new Date().toISOString(),
+        history: [{at: new Date().toISOString(), action: "تقديم الطلب واجتياز التدقيق الذكي"}],
+        status: "submitted",
+        rejectionReason: ""
+      };
+
+      if (instantLicenseEligible()) {
+        request.instantLicense = {number: 'DEMO-LIC-' + requestId.slice(4), issuedAt: new Date().toISOString(), printRequestedAt: null, printedConfirmedAt: null};
+        request.history.push({at: request.instantLicense.issuedAt, action: 'إصدار رخصة فورية تجريبية للمستفيد؛ الطلب مستمر في مسار المراجعة'});
+      }
+      state.submittedRequests.unshift(request);
+      if(!await saveRequests()) return;
+
+      resetBeneficiaryForm();
+      showStatus(els.beneficiaryNotice, "ok", `تم تقديم طلبك بنجاح برقم ${requestId}. تمت احالة المعاملة الى الموظف.`);
+      switchTab("beneficiary");
+      goToStep(1);
+      renderEmployee();
+      renderBeneficiaryLicenses();
+      if (request.instantLicense) openInstantLicense(request.id, true);
+    }
+
+    function resetBeneficiaryForm() {
+      els.crNumber.value = "";
+      els.establishmentType.value = "";
+      els.planNumber.value = "";
+      els.parcelNumber.value = "";
+      els.ejarNumber.value = "";
+      els.certSalamah.value = "";
+      els.certLawhati.value = "";
+      els.certContainer.value = "";
+      els.fileBuilding.value = "";
+
+      state.currentCRData = null;
+      state.selectedActivity = "";
+      state.locationData = null;
+      state.ejarData = null;
+      state.auditPassed = false;
+
+      hideStatus(els.crStatus);
+      hideStatus(els.activityStatus);
+      hideStatus(els.locStatus);
+      hideStatus(els.ejarStatus);
+      showStatus(els.finalStatus, "info", "جاهز للتدقيق...");
+      refreshButtons();
+      renderStepper();
+      refreshStep5Info();
+      refreshActivityOptions();
+    }
+
+    async function transferRequest(id) {
+      if(!cloudCanWrite())return;
+      const req = state.submittedRequests.find(r => r.id === id);
+      if (!req || !["submitted", "returned_to_employee", "supervisor_returned_to_employee"].includes(req.status)) return;
+      recordDecision(req, "الموظف: قبول وإحالة الطلب للمراقب");
+      req.inspectorAssignedAt = new Date().toISOString();
+      delete req.decidedAt;
+      delete req.inspectorDecidedAt;
+      delete req.supervisorDecidedAt;
+      delete req.supervisorAssignedAt;
+      req.status = "transferred";
+      if(!await saveRequests()) return;
+      showStatus(els.employeeMsg, "info", `تم قبول الطلب ${id} وإحالته للمراقب.`);
+      renderEmployee();
+    }
+
+    async function rejectRequest(id) {
+      if(!cloudCanWrite())return;
+      const reason = (state.employeeRejectionDraft[id] || "").trim();
+      if (!reason) {
+        showStatus(els.employeeMsg, "err", "يرجى كتابة سبب الرفض قبل ارجاع الطلب للمستفيد.");
+        return;
+      }
+      const req = state.submittedRequests.find(r => r.id === id);
+      if (!req || !["submitted", "returned_to_employee", "supervisor_returned_to_employee"].includes(req.status)) return;
+      recordDecision(req, "رفض وإرجاع الطلب: " + reason);
+      req.status = "returned_to_beneficiary";
+      req.rejectionReason = reason;
+      if(!await saveRequests()) return;
+      showStatus(els.employeeMsg, "info", `تم ارجاع الطلب ${id} للمستفيد مع سبب الرفض.`);
+      renderEmployee();
+    }
+
+    function renderEmployee() {
+      const submitted = state.submittedRequests.filter(r => ["submitted", "returned_to_employee", "supervisor_returned_to_employee"].includes(r.status));
+      const transferred = state.submittedRequests.filter(r => r.status === "transferred");
+      const rejected = state.submittedRequests.filter(r => r.status === "returned_to_beneficiary");
+
+      els.countSubmitted.textContent = submitted.length;
+      els.countTransferred.textContent = transferred.length;
+      els.countRejected.textContent = rejected.length;
+
+      if (submitted.length === 0) {
+        els.employeePendingWrap.innerHTML = `<div class="status info">لا توجد طلبات قيد المعالجة حاليا.</div>`;
+      } else {
+        els.employeePendingWrap.innerHTML = submitted.map(req => `
+          <div class="request">
+            <h4>رقم الطلب: ${req.id}</h4>
+            ${req.inspectorReturnReason ? `<div class="status info"><strong>${req.status === "returned_to_employee" ? "طلب معاد من المراقب — سبب الإعادة:" : "آخر ملاحظة إعادة من المراقب:"}</strong> ${esc(req.inspectorReturnReason)}<br>تاريخ الإعادة: ${esc(dateLabel(req.inspectorReturnedAt))}</div>` : ""}
+            ${req.supervisorReturnReason ? `<div class="status info"><strong>${req.status === "supervisor_returned_to_employee" ? "طلب معاد من المشرف — ملاحظات المشرف:" : "آخر ملاحظات إعادة من المشرف:"}</strong> ${esc(req.supervisorReturnReason)}<br>تاريخ الإعادة: ${esc(dateLabel(req.supervisorReturnedAt))}</div>` : ""}
+            ${requiresDeferredSafety(req.selectedActivity) ? `<div class="status info">سلامة: شهادة سلامة مؤجلة إلى ما بعد قبول المشرف؛ لم يتم إرسال أو تحقق فعلي من سلامة.</div>` : ""}
+            ${licenseEmployeeNotice(req)}
+            <p>السجل: ${esc(req.crNumber)}</p>
+            <p>الاسم التجاري: ${esc(req.crName)}</p>
+            <p>النشاط: ${activityLabels[req.selectedActivity]}</p>
+            <p>الموقع: مخطط ${esc(req.planNumber)} - قطعة ${esc(req.parcelNumber)} - ${esc(req.district)}</p>
+            <p>عقد الايجار: ${esc(req.ejarNumber)} | المستاجر: ${esc(req.ejarTenantName)}</p>
+            <div class="box" style="margin-top:8px;">
+              <strong>ما تم التحقق منه:</strong>
+              <ul class="list">${req.verificationSummary.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+            </div>
+            <div style="margin-top:8px;">
+              <textarea id="reject-${req.id}" placeholder="في حال الرفض اكتب السبب هنا">${esc(state.employeeRejectionDraft[req.id] || "")}</textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button class="btn btn-success" onclick="transferRequest('${req.id}')">قبول وإحالة للمراقب</button>
+              <button class="btn btn-danger" onclick="rejectRequest('${req.id}')">رفض وارجاع للمستفيد</button>
+            </div>
+          </div>
+        `).join("");
+
+        submitted.forEach(req => {
+          const ta = document.getElementById(`reject-${req.id}`);
+          ta.addEventListener("input", e => {
+            state.employeeRejectionDraft[req.id] = e.target.value;
+          });
+        });
+      }
+
+      if (transferred.length > 0) {
+        els.transferredWrap.classList.remove("hidden");
+        els.transferredWrap.className = "status ok";
+        els.transferredWrap.innerHTML = `
+          <strong>الطلبات المحالة للمراقب:</strong>
+          <ul class="list">${transferred.map(r => `<li>${r.id} - ${esc(r.crName)}</li>`).join("")}</ul>
+        `;
+      } else {
+        els.transferredWrap.classList.add("hidden");
+      }
+
+      if (rejected.length > 0) {
+        els.rejectedWrap.classList.remove("hidden");
+        els.rejectedWrap.className = "status err";
+        els.rejectedWrap.innerHTML = `
+          <strong>طلبات تمت اعادتها للمستفيد:</strong>
+          <ul class="list">${rejected.map(r => `<li>${r.id} - سبب الارجاع: ${esc(r.rejectionReason)}</li>`).join("")}</ul>
+        `;
+      } else {
+        els.rejectedWrap.classList.add("hidden");
+      }
+    }
+
+    function fillDemoData() {
+      const demoCR = "1010000001";
+      const demoPlan = "2500";
+      const demoParcel = "102";
+      const demoEjar = "EJR-112233";
+
+      hideStatus(els.beneficiaryNotice);
+
+      els.crNumber.value = demoCR;
+      state.currentCRData = crDatabase[demoCR];
+      showStatus(els.crStatus, "ok", `تم العثور على السجل: ${state.currentCRData.name} - الحالة: ${state.currentCRData.status}`);
+
+      state.selectedActivity = "shop";
+      showStatus(els.activityStatus, "ok", "النشاط المطلوب متوافق مع النشاط المرخص في السجل التجاري.");
+
+      els.planNumber.value = demoPlan;
+      els.parcelNumber.value = demoParcel;
+      state.locationData = landDatabase[`${demoPlan}-${demoParcel}`];
+      refreshActivityOptions();
+      showStatus(
+        els.locStatus,
+        "ok",
+        `تم تحديد العقار في ${state.locationData.district} بمساحة ${state.locationData.area}م2 وتصنيف ${zoneLabels[state.locationData.zone]}.`
+      );
+
+      els.ejarNumber.value = demoEjar;
+      state.ejarData = ejarDatabase[demoEjar];
+      showStatus(els.ejarStatus, "ok", `العقد ساري باسم ${state.ejarData.tenantName} ومطابق للاسم التجاري ${state.ejarData.commercialName}.`);
+
+      els.certSalamah.value = "SR-123";
+
+      els.certLawhati.value = "lawhati-demo";
+      els.certContainer.value = "container-demo";
+      els.fileBuilding.value = "building-demo";
+
+      state.auditPassed = false;
+      showStatus(els.finalStatus, "info", "جاهز للتدقيق...");
+      refreshButtons();
+      renderStepper();
+      refreshStep5Info();
+      goToStep(5);
+      showStatus(els.beneficiaryNotice, "ok", "تمت تعبئة بيانات تجريبية جاهزة. اضغط بدء التدقيق الذكي ثم ارسال الطلب.");
+    }
+
+    // events
+    els.tabBeneficiary.onclick = () => switchTab("beneficiary");
+    els.tabEmployee.onclick = () => switchTab("employee");
+
+    els.btnVerifyCR.onclick = verifyCR;
+    els.next1.onclick = () => goToStep(2);
+
+    els.establishmentType.onchange = validateActivityMatch;
+    els.prev2.onclick = () => goToStep(1);
+    els.next2.onclick = () => goToStep(3);
+
+    els.btnVerifyLocation.onclick = verifyLocation;
+    els.btnVerifyEjar.onclick = verifyEjar;
+    els.prev3.onclick = () => goToStep(2);
+    els.next3.onclick = () => goToStep(4);
+
+    els.certSalamah.onchange = checkAttachments;
+    function invalidateDemoSelection(kind) {
+      state.auditPassed = false;
+      if (kind === 'cr') {
+        state.currentCRData = null; state.locationData = null; state.ejarData = null; state.selectedActivity = '';
+        hideStatus(els.crStatus); hideStatus(els.locStatus); hideStatus(els.ejarStatus);
+      } else if (kind === 'location') {
+        state.locationData = null; state.selectedActivity = ''; hideStatus(els.locStatus);
+      } else {state.ejarData = null; hideStatus(els.ejarStatus);}
+      refreshActivityOptions(); refreshButtons(); renderStepper(); refreshStep5Info();
+      showStatus(els.finalStatus, 'info', 'تم تغيير البيانات؛ يلزم التحقق وإعادة التدقيق.');
+    }
+    els.crNumber.onchange = () => invalidateDemoSelection('cr');
+    els.planNumber.onchange = els.parcelNumber.onchange = () => invalidateDemoSelection('location');
+    els.ejarNumber.onchange = () => invalidateDemoSelection('ejar');
+    els.certLawhati.onchange = checkAttachments;
+    els.certContainer.onchange = checkAttachments;
+    els.fileBuilding.onchange = checkAttachments;
+    els.prev4.onclick = () => goToStep(3);
+    els.next4.onclick = () => goToStep(5);
+
+    els.prev5.onclick = () => goToStep(4);
+    els.btnAudit.onclick = runFinalAudit;
+    els.btnSubmit.onclick = submitApplication;
+
+    els.btnFillDemo.onclick = fillDemoData;
+
+    const storageKey = 'balady-requests-v1';
+    const statusNames = {submitted:'لدى الموظف',returned_to_employee:'معاد من المراقب إلى الموظف',supervisor_returned_to_employee:'معاد من المشرف إلى الموظف',transferred:'لدى المراقب',supervisor_pending:'لدى المشرف',safety_pending:'بانتظار مطابقة سلامة',approved:'معتمدة نهائيًا',returned_to_beneficiary:'مرفوضة من الموظف',inspector_rejected:'مرفوضة من المراقب',supervisor_rejected:'مرفوضة من المشرف'};
+    const statusColors = {submitted:'#b7791f',returned_to_employee:'#b7791f',supervisor_returned_to_employee:'#b7791f',transferred:'#2563eb',supervisor_pending:'#7c3aed',safety_pending:'#0891b2',approved:'#1e944d',returned_to_beneficiary:'#dc2626',inspector_rejected:'#dc2626',supervisor_rejected:'#dc2626'};
+    const $ = id => document.getElementById(id);
+    function esc(v) {return String(v ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    // Public demo access only. This is a publishable key, not an administrative secret.
+    const cloudConfig = {
+      url: 'https://nwyoxdvfjfdbnezpqnkn.supabase.co',
+      key: 'sb_publishable_EF4uk6puNIdyiancT_51rA_C8zA10eu',
+      table: 'balady_demo_requests'
+    };
+    let cloudReady = false, cloudBusy = false, cloudLoading = false;
+    let cloudSnapshot = new Map();
+    function cloudMessage(message, type='info') {
+      $('cloudStatus').className='status '+type;
+      $('cloudStatus').textContent=message;
+    }
+    function setCloudBusy(value) {
+      cloudBusy=value;
+      document.querySelectorAll('.panel, #licenseDialog, #supDialog').forEach(el=>el.inert=value||!cloudReady);
+      $('cloudRefresh').disabled=value||cloudLoading;
+      $('cloudImport').disabled=value||cloudLoading||!cloudReady;
+      refreshButtons();
+    }
+    function cloudCanWrite() {
+      if(cloudBusy||cloudLoading){cloudMessage('توجد عملية حفظ أو مزامنة جارية؛ انتظر اكتمالها.');return false;}
+      if(!cloudReady){cloudMessage('لم يكتمل الاتصال بقاعدة البيانات. اضغط «تحديث الطلبات».','err');return false;}
+      return true;
+    }
+    function validSharedRequest(r) {
+      return !!r && typeof r==='object' && /^BAL-\d{6,24}$/.test(r.id) && Object.hasOwn(statusNames,r.status)
+        && Array.isArray(r.verificationSummary) && r.verificationSummary.every(x=>typeof x==='string')
+        && (!r.history||(Array.isArray(r.history)&&r.history.every(h=>h&&typeof h.action==='string')))
+        && (!r.instantLicense||(typeof r.instantLicense==='object'&&typeof r.instantLicense.number==='string'));
+    }
+    function normalizeSharedRequest(r) {
+      const copy=JSON.parse(JSON.stringify(r));
+      copy.verificationSummary=copy.verificationSummary.map(item=>item.trim()==='تمت مراجعة المرفقات الرقمية' ? 'تمت مراجعة المرفقات الرقمية (شهادة سلامة - شهادة لوحتي - عقد الحاوية - رخصة البناء)' : item);
+      return copy;
+    }
+    async function cloudApi(query='',options={}) {
+      const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);
+      try {
+        const response=await fetch(cloudConfig.url+'/rest/v1/'+cloudConfig.table+query,{
+          method:options.method||'GET',signal:controller.signal,
+          headers:{apikey:cloudConfig.key,'Content-Type':'application/json',...(options.headers||{})},
+          ...(options.body!==undefined?{body:JSON.stringify(options.body)}:{})
+        });
+        if(!response.ok){const error=new Error('تعذر الاتصال بقاعدة البيانات (HTTP '+response.status+').');error.status=response.status;throw error;}
+        if(response.status===204)return [];
+        return await response.json();
+      } finally {clearTimeout(timer);}
+    }
+    function cloudRequestsFromSnapshot() {
+      return [...cloudSnapshot.values()].map(row=>JSON.parse(row.serialized)).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))||b.id.localeCompare(a.id));
+    }
+    function renderCloudViews() {
+      renderEmployee();renderBeneficiaryLicenses();
+      if(state.activeTab==='inspector')renderInspector();
+      if(state.activeTab==='supervisor')renderSupervisor();
+    }
+    async function loadRequests({quiet=false}={}) {
+      if(cloudBusy||cloudLoading)return false;
+      // Do not rebase an open decision form onto another user's newer revision.
+      if($('supDialog').open||$('licenseDialog').open||document.activeElement?.tagName==='TEXTAREA') {
+        if(!quiet)cloudMessage('أغلق نافذة التفاصيل أو أكمل تحرير الملاحظات ثم حدّث الطلبات.');
+        return false;
+      }
+      cloudLoading=true;setCloudBusy(false);
+      if(!quiet)cloudMessage('جاري تحميل الطلبات من قاعدة البيانات المشتركة...');
+      try {
+        const rows=[];let offset=0;
+        while(true){const page=await cloudApi('?select=id,payload,revision&order=created_at.desc,id.asc&limit=500&offset='+offset);rows.push(...page);if(page.length<500)break;offset+=500;}
+        const next=new Map();let skipped=0;
+        rows.forEach(row=>{if(validSharedRequest(row.payload)&&row.id===row.payload.id){const payload=normalizeSharedRequest(row.payload);next.set(row.id,{revision:row.revision,serialized:JSON.stringify(payload)});}else skipped++;});
+        const changed=JSON.stringify([...next])!==JSON.stringify([...cloudSnapshot]);
+        cloudSnapshot=next;state.submittedRequests=cloudRequestsFromSnapshot();cloudReady=true;
+        if(changed||!quiet)renderCloudViews();
+        cloudMessage('متصل بقاعدة البيانات • '+next.size+' طلب مشترك • آخر مزامنة: '+new Date().toLocaleTimeString('ar-SA')+' • تحديث تلقائي كل ٨ ثوانٍ'+(skipped?' • تعذر عرض '+skipped+' سجل غير مكتمل':''),'ok');
+        return true;
+      } catch(error) {
+        cloudMessage('تعذرت المزامنة. '+(cloudReady?'المعروض آخر نسخة تم تحميلها، وليس تأكيدًا للحالة الحالية. ':'')+'تحقق من الاتصال ثم اضغط «تحديث الطلبات».','err');
+        return false;
+      } finally {cloudLoading=false;setCloudBusy(false);}
+    }
+    async function saveRequests() {
+      if(!cloudCanWrite())return false;
+      const dirty=state.submittedRequests.filter(r=>!cloudSnapshot.has(r.id)||cloudSnapshot.get(r.id).serialized!==JSON.stringify(r));
+      if(!dirty.length)return true;
+      if(dirty.length!==1){state.submittedRequests=cloudRequestsFromSnapshot();renderCloudViews();cloudMessage('لم يتم الحفظ: يجب تنفيذ تعديل طلب واحد في كل مرة. حدّث الطلبات.','err');return false;}
+      const r=dirty[0],previous=cloudSnapshot.get(r.id);
+      setCloudBusy(true);cloudMessage('جاري حفظ الطلب '+r.id+' في قاعدة البيانات...');
+      try {
+        if(!validSharedRequest(r))throw new Error('invalid');
+        const result=previous
+          ? await cloudApi('?id=eq.'+encodeURIComponent(r.id)+'&revision=eq.'+previous.revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:{payload:r}})
+          : await cloudApi('',{method:'POST',headers:{Prefer:'return=representation'},body:{id:r.id,payload:r}});
+        if(!result.length){const error=new Error('conflict');error.conflict=true;throw error;}
+        const row=result[0];cloudSnapshot.set(row.id,{revision:row.revision,serialized:JSON.stringify(normalizeSharedRequest(row.payload))});
+        cloudMessage('تم حفظ الطلب '+r.id+' في قاعدة البيانات المشتركة بنجاح.','ok');
+        return true;
+      } catch(error) {
+        state.submittedRequests=cloudRequestsFromSnapshot();renderCloudViews();
+        cloudMessage(error.conflict||error.status===409?'لم يُحفظ هذا التعديل: تغيّر الطلب من جهاز آخر. أغلق التفاصيل وحدّث القائمة ثم راجع الحالة وحاول مجددًا.':'تعذر تأكيد الحفظ في قاعدة البيانات؛ لم نعرض العملية كناجحة. حدّث القائمة للتحقق قبل إعادة المحاولة.','err');
+        return false;
+      } finally {setCloudBusy(false);}
+    }
+    function localLegacyRequests() {
+      try {const data=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(data)?data.filter(validSharedRequest).map(normalizeSharedRequest):[];}catch(e){return [];}
+    }
+    async function importLocalRequests() {
+      if(!cloudCanWrite())return;
+      const all=localLegacyRequests(),pending=all.filter(r=>!cloudSnapshot.has(r.id));
+      if(!pending.length){cloudMessage('لا توجد طلبات محلية جديدة لنقلها من هذا المتصفح. الطلبات الموجودة في القاعدة لن تُستبدل.');return;}
+      if(!window.confirm('سيُنقل '+pending.length+' طلب من هذا المتصفح إلى العرض التجريبي المفتوح، ويمكن لأي زائر قراءتها وتعديلها. انقل البيانات الوهمية فقط. لن يتم حذف النسخة المحلية أو استبدال طلب موجود. هل تريد المتابعة؟'))return;
+      setCloudBusy(true);let inserted=0,failed=false;
+      try {
+        for(let i=0;i<pending.length;i+=50){const result=await cloudApi('?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=representation'},body:pending.slice(i,i+50).map(r=>({id:r.id,payload:r}))});inserted+=result.length;}
+      }catch(e){failed=true;}finally{setCloudBusy(false);}
+      await loadRequests();
+      cloudMessage(failed?'تعذر إكمال النقل؛ قد يكون نُقل بعض الطلبات. حدّث القائمة ثم أعد المحاولة، ولن تُستبدل الطلبات الموجودة.':'اكتمل النقل: أُضيف '+inserted+' طلب إلى قاعدة البيانات. لم تُحذف النسخة المحلية ولم تُستبدل طلبات موجودة.',failed?'err':'ok');
+    }
+    $('cloudRefresh').onclick=()=>loadRequests();
+    $('cloudImport').onclick=importLocalRequests;
+    const legacyCount=localLegacyRequests().length;
+    $('cloudImport').textContent='نقل طلبات هذا المتصفح القديمة'+(legacyCount?' ('+legacyCount+')':'');
+    window.addEventListener('online',()=>loadRequests());
+    window.addEventListener('offline',()=>cloudMessage('انقطع الاتصال بالإنترنت. لا يمكن تأكيد حفظ التغييرات حتى يعود الاتصال.','err'));
+    window.addEventListener('focus',()=>{if(!document.hidden)loadRequests({quiet:true});});
+    setInterval(()=>{if(!document.hidden)loadRequests({quiet:true});},8000);
+
+    function recordDecision(r,action) {r.decidedAt=new Date().toISOString();r.history=r.history||[];r.history.push({at:r.decidedAt,action});}
+    function localDate(v) {const d=new Date(v);return Number.isFinite(+d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';}
+    function dateLabel(v) {return v && Number.isFinite(+new Date(v))?new Date(v).toLocaleString('ar-SA',{calendar:'gregory'}):'غير مسجل';}
+    function hours(r) {return ['approved','returned_to_beneficiary','inspector_rejected','supervisor_rejected'].includes(r.status)&&r.createdAt&&r.decidedAt?Math.max(0,(new Date(r.decidedAt)-new Date(r.createdAt))/3600000):null;}
+    function duration(r) {const h=hours(r);return h===null?'—':h<1?`${Math.round(h*60)} دقيقة`:`${h.toFixed(1)} ساعة`;}
+    function filteredRequests() {const q=$('supSearch').value.trim().toLowerCase(),from=$('supFrom').value,to=$('supTo').value;return state.submittedRequests.filter(r=>{const day=localDate(r.createdAt);return (!$('supStatus').value||r.status===$('supStatus').value)&&(!$('supActivity').value||r.selectedActivity===$('supActivity').value)&&(!q||[r.id,r.crNumber,r.crName,r.district].join(' ').toLowerCase().includes(q))&&(!from||(day&&day>=from))&&(!to||(day&&day<=to));});}
+    function bars(entries,max,interactive=false) {return entries.length?entries.map(([key,label,n,color])=>`<${interactive?'button type="button"':'div'} class="sup-bar-row" ${interactive?`data-status="${esc(key)}"`:''}><span class="sup-label">${esc(label)}</span><span class="sup-track"><span class="sup-fill" style="width:${max?n/max*100:0}%;background:${color||'#1b3e5f'}"></span></span><b>${n}</b></${interactive?'button':'div'}>`).join(''):'<p class="sup-empty">لا توجد بيانات ضمن الفلاتر الحالية</p>';}
+    function renderSupervisor() {
+      const rows=filteredRequests(),n=rows.length,counts=Object.fromEntries(Object.keys(statusNames).map(k=>[k,0]));rows.forEach(r=>counts[r.status]++);
+      const rejected=counts.returned_to_beneficiary+counts.inspector_rejected+counts.supervisor_rejected,done=counts.approved+rejected,times=rows.map(hours).filter(h=>h!==null&&Number.isFinite(h));
+      const cards=[['إجمالي الطلبات',n,'ضمن نطاق الفلاتر','#1b3e5f'],['لدى الموظف',counts.submitted+counts.returned_to_employee+counts.supervisor_returned_to_employee,'بانتظار قرار الموظف','#b7791f'],['لدى المراقب',counts.transferred,'قبلها الموظف وأحالها للمراقب','#2563eb'],['لدى المشرف',counts.supervisor_pending,'قبلها المراقب وبانتظار القرار النهائي','#7c3aed'],['بانتظار مطابقة سلامة',counts.safety_pending,'إحالة تجريبية بعد قبول المشرف — ليست اعتمادًا نهائيًا','#0891b2'],['معتمدة نهائيًا',counts.approved,'اعتماد المشرف','#1e944d'],['مرفوضة',rejected,'جميع مراحل الرفض','#dc2626'],['متأخرة لدى المراقب > ٣ أيام',rows.filter(r=>r.status==='transferred'&&inspectorAge(r)>3).length,'تشمل ما تجاوز ٨ أيام','#b7791f'],['متأخرة لدى المراقب > ٨ أيام',rows.filter(r=>r.status==='transferred'&&inspectorAge(r)>8).length,'من تاريخ الإحالة للمراقب','#dc2626'],['نسبة الإنجاز النهائي',n?Math.round(done/n*100)+'%':'—','الاعتماد النهائي والرفض ÷ إجمالي الطلبات','#1b3e5f'],['متوسط زمن المعالجة النهائي',times.length?(times.reduce((a,b)=>a+b,0)/times.length).toFixed(1)+' س':'—','من تقديم الطلب إلى القرار الختامي','#1b3e5f']];
+      $('supKpis').innerHTML=cards.map(([label,v,hint,color])=>`<div class="sup-kpi" style="--accent:${color}"><span>${label}</span><strong>${v}</strong><small>${hint}</small></div>`).join('');
+      $('supDistribution').innerHTML=bars(Object.keys(counts).map(k=>[k,statusNames[k],counts[k],statusColors[k]]),n,true);
+      $('supDistribution').querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{$('supStatus').value=b.dataset.status;renderSupervisor();});
+      const activities=Object.entries(activityLabels).map(([k,v])=>[k,v,rows.filter(r=>r.selectedActivity===k).length]);$('supActivities').innerHTML=bars(activities,Math.max(1,...activities.map(a=>a[2])));
+      const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const key=localDate(d);return [key,d.toLocaleDateString('ar-SA',{calendar:'gregory',month:'short',day:'numeric'}),rows.filter(r=>localDate(r.createdAt)===key).length];});$('supTrend').innerHTML=bars(days,Math.max(1,...days.map(a=>a[2])));
+      const reasons=new Map();rows.filter(r=>['returned_to_beneficiary','inspector_rejected','supervisor_rejected'].includes(r.status)).forEach(r=>{const key=r.rejectionReason||'سبب غير مسجل';reasons.set(key,(reasons.get(key)||0)+1);});
+      $('supReasons').innerHTML=reasons.size?[...reasons].sort((a,b)=>b[1]-a[1]).map(([reason,c])=>`<div class="sup-detail">${esc(reason)} <b>(${c})</b></div>`).join(''):'<p class="sup-empty">لا توجد طلبات مرفوضة ضمن الفلاتر الحالية</p>';
+      $('supRows').innerHTML=rows.length?rows.map(r=>`<tr><td><b>${esc(r.id)}</b><small>${esc(dateLabel(r.createdAt))}</small></td><td>${esc(r.crName)}<small>${esc(r.crNumber)}</small></td><td>${esc(activityLabels[r.selectedActivity]||r.selectedActivity)}<small>${esc(r.district)}</small></td><td><span class="sup-badge" style="color:${statusColors[r.status]};background:${statusColors[r.status]}15">${statusNames[r.status]}</span></td><td>${duration(r)}</td><td><button class="btn btn-outline" data-detail="${esc(r.id)}">${r.status==='supervisor_pending'?'عرض واتخاذ القرار':'عرض'}</button></td></tr>`).join(''):'<tr><td colspan="6" class="sup-empty">لا توجد طلبات مطابقة. قدّم طلبًا من بوابة المستفيد لبدء ظهور المؤشرات.</td></tr>';
+      $('supRows').querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>showRequest(b.dataset.detail));$('supCount').textContent=`${n} طلب • نسبة القبول من القرارات: ${done?Math.round(counts.approved/done*100)+'%':'—'}`;
+      $('supUpdated').textContent='آخر تحديث: '+dateLabel(new Date().toISOString())+' • المؤشرات محسوبة على الطلبات المطابقة للفلاتر. الأوقات حسب توقيت الجهاز.';
+    }
+    function showRequest(id) {const r=state.submittedRequests.find(r=>r.id===id);if(!r)return;const fields=[['رقم الطلب',r.id],['المنشأة',r.crName],['السجل التجاري',r.crNumber],['النشاط',activityLabels[r.selectedActivity]],['الموقع',`${r.district} • مخطط ${r.planNumber} • قطعة ${r.parcelNumber}`],['المساحة',r.area+' م²'],['تصنيف المنطقة',zoneLabels[r.zone]],['عقد الإيجار',r.ejarNumber],['المستأجر',r.ejarTenantName],['الحالة',statusNames[r.status]],['مسار سلامة',safetyStatusLabel(r)],['تاريخ الإحالة التجريبية لسلامة',dateLabel(r.safetyReferralAt)],['تاريخ التقديم',dateLabel(r.createdAt)],['تاريخ القرار',dateLabel(r.decidedAt)],['زمن المعالجة',duration(r)],['الرخصة الفورية',r.instantLicense ? r.instantLicense.number + ' — ' + licensePrintLabel(r) : 'لم تصدر رخصة فورية'],['سبب الرفض',r.rejectionReason||'—'],['سبب الإعادة للموظف',r.inspectorReturnReason||'—'],['تاريخ الإعادة للموظف',dateLabel(r.inspectorReturnedAt)],['ملاحظات إعادة المشرف',r.supervisorReturnReason||'—'],['تاريخ إعادة المشرف',dateLabel(r.supervisorReturnedAt)]];$('supDetails').innerHTML=fields.map(([k,v])=>`<div class="sup-detail"><b>${esc(k)}: </b>${esc(v)}</div>`).join('')+'<h3>نتائج التحقق</h3><ul>'+r.verificationSummary.map(v=>`<li>${esc(v)}</li>`).join('')+'</ul><h3>التسلسل الزمني للعملية</h3>'+((r.history||[]).map(h=>`<div class="sup-detail">${esc(h.action)}<div class="sup-muted">${esc(dateLabel(h.at))}</div></div>`).join('')||'<p>لم يُسجل تاريخ لهذه العملية.</p>');$('supDetails').innerHTML += `<div class="sup-detail"><b>تاريخ الإحالة للمراقب: </b>${esc(dateLabel(r.inspectorAssignedAt))}</div><div class="sup-detail"><b>قرار المراقب: </b>${esc(dateLabel(r.inspectorDecidedAt))}</div>`;
+      if (state.activeTab==='supervisor' && r.status==='supervisor_pending') {
+        const box=document.createElement('div'); box.innerHTML='<h3>قرار المشرف</h3><label for="supDecisionReason">ملاحظات المشرف (إلزامية عند إعادة الطلب للموظف)</label><textarea id="supDecisionReason"></textarea><p id="supDecisionMsg" role="status"></p><div class="toolbar"><button id="supApproveFinal" class="btn btn-success">اعتماد نهائي</button><button id="supReturnEmployee" class="btn btn-danger">إعادة الطلب للموظف</button></div>';
+        if(requiresDeferredSafety(r.selectedActivity)) {
+          box.querySelector('#supApproveFinal').textContent='قبول وإحالة إلى سلامة للمطابقة';
+          const note=document.createElement('p');note.className='status info';note.textContent='شهادة سلامة مؤجلة لهذا النشاط. القبول ينقل الطلب إلى «بانتظار مطابقة سلامة»، ولا يُعد اعتمادًا نهائيًا. الإحالة محاكاة داخل الموقع وليست إرسالًا فعليًا إلى سلامة.';box.prepend(note);
+        }
+        $('supDetails').appendChild(box);
+        $('supApproveFinal').onclick=()=>decideSupervisor(id,true);
+        $('supReturnEmployee').onclick=()=>decideSupervisor(id,false);
+      }
+      $('supDialog').showModal();}
+    function exportReport() {const rows=filteredRequests();const headers=['رقم الطلب','المنشأة','السجل','النشاط','الحي','الحالة','تاريخ التقديم','تاريخ القرار','مدة المعالجة','سبب الرفض','سبب الإعادة للموظف','تاريخ الإعادة للموظف','ملاحظات إعادة المشرف','تاريخ إعادة المشرف','مسار سلامة','تاريخ الإحالة التجريبية لسلامة'];const data=rows.map(r=>[r.id,r.crName,r.crNumber,activityLabels[r.selectedActivity],r.district,statusNames[r.status],dateLabel(r.createdAt),dateLabel(r.decidedAt),duration(r),r.rejectionReason,r.inspectorReturnReason,dateLabel(r.inspectorReturnedAt),r.supervisorReturnReason,dateLabel(r.supervisorReturnedAt),safetyStatusLabel(r),dateLabel(r.safetyReferralAt)]);const cell=v=>'"'+String(v??'').replace(/^[\s]*[=+@-]/,m=>"'"+m).replace(/"/g,'""')+'"';const csv='\uFEFF'+[headers,...data].map(row=>row.map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='balady-report-'+localDate(new Date())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+    $('tabSupervisor').onclick=()=>switchTab('supervisor');
+    Object.entries(activityLabels).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;$('supActivity').append(o);});
+    ['supSearch','supStatus','supActivity','supFrom','supTo'].forEach(id=>$(id).addEventListener('input',renderSupervisor));
+    $('supReset').onclick=()=>{['supSearch','supStatus','supActivity','supFrom','supTo'].forEach(id=>$(id).value='');renderSupervisor();};
+    $('supExport').onclick=exportReport;$('supPrint').onclick=()=>window.print();$('supClose').onclick=()=>$('supDialog').close();
+
+    function inspectorAge(r) {return r.inspectorAssignedAt && Number.isFinite(+new Date(r.inspectorAssignedAt)) ? Math.max(0,(Date.now()-new Date(r.inspectorAssignedAt))/86400000) : null;}
+    function renderInspector() {
+      const all=state.submittedRequests, pending=all.filter(r=>r.status==='transferred'),done=all.filter(r=>r.inspectorDecidedAt),unknown=pending.filter(r=>inspectorAge(r)===null).length;
+      const metrics=[['الطلبات المسندة حاليًا',pending.length],['متأخرة أكثر من ٣ أيام',pending.filter(r=>inspectorAge(r)>3).length],['متأخرة أكثر من ٨ أيام',pending.filter(r=>inspectorAge(r)>8).length],['قرارات المراقب المنجزة',done.length]];
+      $('insKpis').innerHTML=metrics.map(([k,v])=>`<div class="sup-kpi"><span>${k}</span><strong>${v}</strong></div>`).join('')+(unknown?`<p class="sup-muted">${unknown} طلب قديم بلا تاريخ إحالة مسجل؛ لا يدخل في مؤشرات التأخير.</p>`:'');
+      const filter=$('insFilter').value, rows=filter==='done'?done:pending.filter(r=>filter==='late3'?inspectorAge(r)>3:filter==='late8'?inspectorAge(r)>8:true);
+      $('insRequests').innerHTML=rows.length?rows.map(r=>`<article class="request"><div class="sup-heading"><h3>${esc(r.id)} • ${esc(r.crName)}</h3><span class="sup-badge" style="background:#eff6ff">${statusNames[r.status]}</span></div><p>النشاط: ${esc(activityLabels[r.selectedActivity])} • الحي: ${esc(r.district)}</p><p>تاريخ الإحالة للمراقب: ${esc(dateLabel(r.inspectorAssignedAt))} • المدة منذ الإحالة: ${inspectorAge(r)===null?'غير مسجلة':inspectorAge(r).toFixed(1)+' يوم'}</p><button class="btn btn-outline" data-ins-detail="${esc(r.id)}">عرض كامل الطلب ونتائج التحقق</button>${r.status==='transferred'?`<label for="insReason-${esc(r.id)}" style="margin-top:12px">سبب الإعادة للموظف (إلزامي عند الإعادة)</label><textarea id="insReason-${esc(r.id)}"></textarea><div class="toolbar" style="margin-top:12px"><button class="btn btn-success" data-ins-accept="${esc(r.id)}">قبول وإحالة للمشرف</button><button class="btn btn-danger" data-ins-return="${esc(r.id)}">إعادة للموظف</button></div>`:`<p>قرار المراقب: ${esc(dateLabel(r.inspectorDecidedAt))}</p><p>${esc(r.inspectorReturnReason||'تمت الموافقة والإحالة للمشرف')}</p>`}</article>`).join(''):'<p class="sup-empty">لا توجد طلبات في هذا التصنيف.</p>';
+      $('insRequests').querySelectorAll('[data-ins-detail]').forEach(b=>b.onclick=()=>showRequest(b.dataset.insDetail));
+      $('insRequests').querySelectorAll('[data-ins-accept]').forEach(b=>b.onclick=()=>decideInspector(b.dataset.insAccept,true));
+      $('insRequests').querySelectorAll('[data-ins-return]').forEach(b=>b.onclick=()=>decideInspector(b.dataset.insReturn,false));
+    }
+    async function decideInspector(id,accepted) {
+      if(!cloudCanWrite())return;
+      const r=state.submittedRequests.find(r=>r.id===id);if(!r||r.status!=='transferred')return;
+      const reason=($('insReason-'+id)?.value||'').trim();
+      if(!accepted&&!reason){showStatus($('insMsg'),'err','يرجى كتابة سبب إعادة الطلب للموظف.');return;}
+      const now=new Date().toISOString();r.inspectorDecidedAt=now;
+      recordDecision(r,accepted?'المراقب: قبول وإحالة للمشرف':'المراقب: إعادة الطلب للموظف - '+reason);
+      r.status=accepted?'supervisor_pending':'returned_to_employee';
+      if(accepted){r.supervisorAssignedAt=now;delete r.decidedAt;}else{r.inspectorReturnReason=reason;r.inspectorReturnedAt=now;delete r.decidedAt;}
+      if(!await saveRequests()) return;renderInspector();renderEmployee();showStatus($('insMsg'),'ok',accepted?'تم قبول الطلب وإحالته للمشرف للقرار النهائي.':'تمت إعادة الطلب للموظف مع إظهار سبب الإعادة له.');
+    }
+    async function decideSupervisor(id,accepted) {
+      if(!cloudCanWrite())return;
+      const r=state.submittedRequests.find(r=>r.id===id);if(!r||r.status!=='supervisor_pending')return;
+      const reason=($('supDecisionReason')?.value||'').trim();
+      if(!accepted&&!reason){$('supDecisionMsg').textContent='يرجى كتابة ملاحظات المشرف وسبب إعادة الطلب للموظف.';return;}
+      const deferred=requiresDeferredSafety(r.selectedActivity);
+      recordDecision(r,accepted?(deferred?'المشرف: قبول وإحالة تجريبية إلى سلامة للمطابقة — لم يتم إرسال فعلي':'المشرف: اعتماد نهائي'):'المشرف: إعادة الطلب للموظف - '+reason);
+      r.status=accepted?(deferred?'safety_pending':'approved'):'supervisor_returned_to_employee';r.supervisorDecidedAt=r.decidedAt;
+      if(accepted&&deferred){r.safetyDeferred=true;r.safetyStatus='pending';r.safetyReferralAt=r.decidedAt;delete r.decidedAt;}
+      if(!accepted){r.supervisorReturnReason=reason;r.supervisorReturnedAt=r.decidedAt;delete r.decidedAt;}
+      if(!await saveRequests()) return;$('supDialog').close();renderSupervisor();renderEmployee();
+    }
+    $('tabInspector').onclick=()=>switchTab('inspector');$('insFilter').onchange=renderInspector;$('insRefresh').onclick=()=>loadRequests();
+    function renderInspectorMetrics(){const focused=document.activeElement;if(focused?.closest('#insRequests'))return;renderInspector();}
+
+    function requiresDeferredSafety(activity=state.selectedActivity) {
+      return ['workshop','warehouse'].includes(activity);
+    }
+    function refreshSafetyCertificate() {
+      const deferred=requiresDeferredSafety();
+      els.certSalamah.disabled=deferred;
+      if(deferred)els.certSalamah.value='';
+      $('safetyCertificateGroup').classList.toggle('safety-deferred',deferred);
+      $('safetyDeferredNote').classList.toggle('hidden',!deferred);
+      els.certSalamah.setAttribute('aria-describedby','safetyDeferredNote');
+    }
+    function safetyStatusLabel(r) {
+      if(r.status==='safety_pending')return 'بانتظار مطابقة سلامة — إحالة تجريبية فقط دون إرسال فعلي';
+      if(requiresDeferredSafety(r.selectedActivity))return 'شهادة سلامة مؤجلة إلى ما بعد قبول المشرف؛ لا تحقق أو إرسال فعلي لسلامة';
+      return 'مسار التحقق التجريبي المعتاد';
+    }
+    function instantLicenseEligible() {
+      return ['shop','office','administrative'].includes(state.selectedActivity) && !!state.locationData && Number(state.locationData.area)>0 && Number(state.locationData.area)<200;
+    }
+    function licensePrintLabel(r) {
+      if (!r.instantLicense) return 'لا توجد رخصة فورية';
+      return r.instantLicense.printedConfirmedAt ? 'تمت طباعة الرخصة من المستفيد (بتأكيده)' : r.instantLicense.printRequestedAt ? 'تم إصدار الرخصة وطلب طباعتها من المستفيد — لم يؤكد اكتمال الطباعة' : 'تم إصدار رخصة فورية تجريبية — لم تُطلب طباعتها بعد';
+    }
+    function licenseEmployeeNotice(r) {
+      return r.instantLicense ? `<div class="status ok"><strong>رخصة فورية تجريبية: ${esc(r.instantLicense.number)}</strong><br>${esc(licensePrintLabel(r))}<br>الطلب مستمر في مسار الموظف ← المراقب ← المشرف.</div>` : '';
+    }
+    let activeLicenseRequestId = null;
+    function licenseMarkup(r) {
+      const l=r.instantLicense;
+      const fields=[['رقم الرخصة التجريبية',l.number],['رقم الطلب',r.id],['الاسم التجاري',r.crName],['السجل التجاري',r.crNumber],['النشاط',activityLabels[r.selectedActivity]],['المساحة',r.area+' م²'],['الموقع',r.district],['المخطط / القطعة',r.planNumber+' / '+r.parcelNumber],['تصنيف الموقع',zoneLabels[r.zone]],['عقد الإيجار',r.ejarNumber],['تاريخ الإصدار',dateLabel(l.issuedAt)],['نوع الإصدار','فوري تجريبي — مساحة أقل من ٢٠٠ م²']];
+      return '<article class="license-paper" lang="ar" dir="rtl"><div class="license-watermark">نموذج تجريبي — غير صالح للاستخدام الرسمي</div><p style="text-align:center">منظومة التدقيق الاستباقي • وضع العرض</p><h2>رخصة فورية تجريبية</h2><div class="license-fields">'+fields.map(([k,v])=>`<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')+'</div><p>صدرت هذه الوثيقة آليًا لأغراض العرض فقط. لا تمثل ترخيصًا بلديًا حقيقيًا ولا اعتمادًا من جهة حكومية. الطلب مستمر في مسار المراجعة لدى الموظف والمراقب والمشرف.</p><div class="license-watermark">لا يوجد تحقق أو إصدار فعلي من جهة خارجية</div></article>';
+    }
+    function renderBeneficiaryLicenses() {
+      const rows=state.submittedRequests.filter(r=>r.instantLicense);
+      $('beneficiaryLicenses').classList.toggle('hidden',!rows.length);
+      $('beneficiaryLicenses').innerHTML=rows.length?'<h3>الرخص الفورية التجريبية الصادرة في قاعدة البيانات المشتركة</h3>'+rows.map(r=>`<div class="sup-detail"><b>${esc(r.instantLicense.number)}</b> — ${esc(r.crName)}<p>${esc(licensePrintLabel(r))}</p><button class="btn btn-outline" data-license-open="${esc(r.id)}">عرض وطباعة الرخصة</button></div>`).join(''):'';
+      $('beneficiaryLicenses').querySelectorAll('[data-license-open]').forEach(b=>b.onclick=()=>openInstantLicense(b.dataset.licenseOpen));
+    }
+    function openInstantLicense(id,autoPrint=false) {
+      const r=state.submittedRequests.find(r=>r.id===id);if(!r?.instantLicense)return;
+      activeLicenseRequestId=id;$('licensePreview').innerHTML=licenseMarkup(r);$('licenseConfirmBtn').disabled=!!r.instantLicense.printedConfirmedAt;
+      if(!$('licenseDialog').open)$('licenseDialog').showModal();
+      if(autoPrint) requestLicensePrint();
+    }
+    async function requestLicensePrint() {
+      if(!cloudCanWrite())return;
+      const r=state.submittedRequests.find(r=>r.id===activeLicenseRequestId);if(!r?.instantLicense)return;
+      const now=new Date().toISOString();r.instantLicense.printRequestedAt=now;r.history=r.history||[];r.history.push({at:now,action:'المستفيد: طلب طباعة الرخصة الفورية التجريبية (لا يؤكد اكتمال الطباعة)'});
+      if(!await saveRequests()) return;renderEmployee();renderBeneficiaryLicenses();$('licensePrintArea').innerHTML=licenseMarkup(r);
+      document.body.classList.add('printing-license');
+      try {window.print();} finally {document.body.classList.remove('printing-license');}
+    }
+    $('licensePrintBtn').onclick=requestLicensePrint;
+    $('licenseCloseBtn').onclick=()=>$('licenseDialog').close();
+    $('licenseConfirmBtn').onclick=async()=>{
+      if(!cloudCanWrite())return;
+      const r=state.submittedRequests.find(r=>r.id===activeLicenseRequestId);if(!r?.instantLicense)return;
+      if(!r.instantLicense.printRequestedAt){requestLicensePrint();return;}
+      if(r.instantLicense.printedConfirmedAt)return;
+      const now=new Date().toISOString();r.instantLicense.printedConfirmedAt=now;r.history.push({at:now,action:'المستفيد: أكد اكتمال طباعة الرخصة الفورية التجريبية'});if(!await saveRequests()) return;renderEmployee();renderBeneficiaryLicenses();$('licenseConfirmBtn').disabled=true;
+    };
+    function openLinkedPortal() {
+      const tab=location.hash.slice(1);
+      if(['beneficiary','employee','inspector','supervisor'].includes(tab))switchTab(tab);
+    }
+    window.addEventListener('hashchange',openLinkedPortal);
+    // init
+    setCloudBusy(false);
+    loadRequests();
+    renderBeneficiaryLicenses();
+    refreshActivityOptions();
+    renderStepper();
+    refreshButtons();
+    refreshStep5Info();
+    renderEmployee();
+    openLinkedPortal();
+  </script>
+</body>
+</html>
